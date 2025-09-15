@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ish Haqi — Super Mukammal</title>
+
+  <meta name="theme-color" content="#667eea" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">💼</div>
+      <div class="title">
+        <h1>Ish Haqi Hisoblagich — Super</h1>
+        <small id="profileDisplay"></small>
+      </div>
+    </div>
+    <div class="topcontrols">
+      <button id="themeBtn">Dark/Light</button>
+      <button id="profileBtn">Profil</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <aside class="leftcol card">
+      <h2>Sozlamalar</h2>
+      <label>Kunlik tarif (so'm)</label>
+      <input id="salaryInput" type="number" min="0" />
+      <label>Standart ish soati (soat)</label>
+      <input id="stdHours" type="number" min="1" />
+      <label>Filtr</label>
+      <select id="filterMode">
+        <option value="all">Hammasi</option>
+        <option value="worked">Faqat ishlangan kunlar</option>
+        <option value="notworked">Faqat dam olgan kunlar</option>
+      </select>
+      <div class="row">
+        <button id="saveSettings">Saqlash</button>
+        <button id="resetMonth">Oy ma'lumotlarini o'chirish</button>
+      </div>
+
+      <hr/>
+      <h3>Bonus / Jarima</h3>
+      <label>Oy uchun bonus (so'm)</label>
+      <input id="monthBonus" type="number" />
+      <label>Oy uchun jarima (so'm)</label>
+      <input id="monthPenalty" type="number" />
+      <button id="applyBonus">Qo'llash</button>
+
+      <hr/>
+      <h3>Tez harakatlar</h3>
+      <button id="todayMark">Bugun ishga + qo'yish</button>
+      <button id="notifyTest">Eslatma yuborish</button>
+    </aside>
+
+    <section class="centercol card">
+      <div class="cal-header">
+        <button id="prevMonth">&lt;</button>
+        <h3 id="monthLabel"></h3>
+        <button id="nextMonth">&gt;</button>
+      </div>
+      <div class="weekdays">
+        <div>Yak</div><div>Du</div><div>Se</div><div>Ch</div><div>Pay</div><div>Ju</div><div>Sha</div>
+      </div>
+      <div id="calendarGrid" class="grid"></div>
+    </section>
+
+    <aside class="rightcol card">
+      <h2>Umumiy</h2>
+      <div class="summary">
+        <div> Iшланган kunлар: <strong id="workedCount">0</strong></div>
+        <div> Umumiy soatlar: <strong id="totalHours">0</strong></div>
+        <div> Oylik daromad: <strong id="totalMoney">0</strong> so'm</div>
+      </div>
+
+      <div class="actions">
+        <button id="exportExcel">Excelga eksport</button>
+        <button id="exportPDF">PDFga eksport</button>
+        <button id="clearMonth">Oy ma'lumotini tozalash</button>
+      </div>
+
+      <canvas id="incomeChart" height="220"></canvas>
+
+      <hr/>
+      <h3>Qidiruv</h3>
+      <input id="searchInput" placeholder="Eslatma yoki kun bo'yicha qidirish" />
+      <div id="searchResults"></div>
+    </aside>
+  </main>
+
+  <!-- Profile Modal -->
+  <div id="profileModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Profil</h3>
+      <label>Ism</label>
+      <input id="profileName" placeholder="Ismingizni kiriting" />
+      <label>Lavozim</label>
+      <input id="profileRole" placeholder="Masalan: Quruvchi" />
+      <label>Asosiy bonus (so'm)</label>
+      <input id="profileBonus" type="number" />
+      <div class="row">
+        <button id="saveProfile">Saqlash</button>
+        <button id="closeProfile">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <small>© Ish Haqi Hisoblagich — Super. Ma'lumotlar brauzerda saqlanadi.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
